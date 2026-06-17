@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://images.unsplash.com https://*.googleusercontent.com; script-src 'self' https://accounts.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://*.supabase.co https://cdn.jsdelivr.net; frame-src https://accounts.google.com;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#18304f" />
+    <title>Cochran Library STEM Club | Cochran Public Library</title>
+    <meta
+      name="description"
+      content="Cochran Library STEM Club is a free, student-run STEM program for middle schoolers and the local community at Cochran Public Library."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-orb page-orb--one" aria-hidden="true"></div>
+    <div class="page-orb page-orb--two" aria-hidden="true"></div>
+    <div class="page-grid" aria-hidden="true"></div>
+
+    <header class="topbar shell">
+      <a class="brand" href="#home">
+        <span class="brand__mark">CS</span>
+        <span class="brand__copy">
+          <strong data-club-name>Cochran Library STEM Club</strong>
+          <small>Cochran Public Library</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#explore">Explore</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#admin">Admin</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="ghost-button" id="googleSignInBtn" type="button">Sign in with Google</button>
+        <a class="primary-button" href="#events">Register</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero shell">
+        <article class="hero__content glass-card">
+          <p class="eyebrow">Free summer STEM at Cochran Public Library</p>
+          <h1>Hands-on science, coding, and engineering for middle schoolers.</h1>
+          <p class="lead" id="heroLead"></p>
+
+          <div class="hero__actions">
+            <a class="primary-button" href="#events">See sessions</a>
+            <a class="ghost-button" href="#explore">Explore the tabs</a>
+          </div>
+
+          <div class="hero__details">
+            <div>
+              <span>Hosted at</span>
+              <strong id="libraryName"></strong>
+            </div>
+            <div>
+              <span>Address</span>
+              <strong id="libraryAddress"></strong>
+            </div>
+            <div>
+              <span>Format</span>
+              <strong>Weekly drop-in sessions</strong>
+            </div>
+          </div>
+        </article>
+
+        <aside class="hero__aside glass-card">
+          <p class="card-label">Next session</p>
+          <h2 id="nextEventTitle"></h2>
+          <p id="nextEventMeta"></p>
+          <div class="stats-grid">
+            <div>
+              <strong>8</strong>
+              <span>summer sessions</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>registration cost</span>
+            </div>
+            <div>
+              <strong>10-25</strong>
+              <span>students per session</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section shell" id="about">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Why it exists</p>
+            <h2>Built to give local students real STEM experiences.</h2>
+          </div>
+          <div class="section-note">
+            <strong>Master admin</strong>
+            <span>andrewlieu16@gmail.com can edit events, photos, and site text after Google sign-in.</span>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card feature-card">
+            <h3>Our mission</h3>
+            <p id="missionText"></p>
+          </article>
+          <article class="glass-card feature-card">
+            <h3>Who we are</h3>
+            <p id="whoWeAreText"></p>
+          </article>
+          <article class="glass-card feature-card">
+            <h3>Safety-first setup</h3>
+            <p id="safetyText"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="explore">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Explore the club</p>
+            <h2>Tabs and subtabs with real content.</h2>
+          </div>
+          <p class="section-copy">Use the tabs to move between the overview, schedule, sign-up flow, and library request details.</p>
+        </div>
+
+        <div class="tab-shell glass-card">
+          <div class="tab-bar" role="tablist" aria-label="Club sections">
+            <button class="tab-button is-active" type="button" data-tab="overview">Overview</button>
+            <button class="tab-button" type="button" data-tab="schedule">Schedule</button>
+            <button class="tab-button" type="button" data-tab="join">Join</button>
+            <button class="tab-button" type="button" data-tab="volunteer">Volunteer</button>
+            <button class="tab-button" type="button" data-tab="library">Library request</button>
+          </div>
+
+          <div class="tab-panel is-active" data-panel="overview">
+            <div class="panel-grid">
+              <article class="panel-card">
+                <p class="card-label">What this club is</p>
+                <h3>A free, student-run STEM program open to middle schoolers and the local community.</h3>
+                <p>
+                  We started this club because we wanted something fun and useful for summer. The goal is simple:
+                  give students real science, technology, engineering, and math experiences in a space that already
+                  feels welcoming.
+                </p>
+              </article>
+              <article class="panel-card panel-card--accent">
+                <p class="card-label">Key facts</p>
+                <ul class="checklist">
+                  <li>Weekly 90-minute drop-in sessions</li>
+                  <li>Free to attend with no registration fee</li>
+                  <li>Open to ages 10-15 and community guests</li>
+                  <li>Volunteer-run by local students</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="schedule">
+            <div class="timeline" id="sessionTimeline"></div>
+            <div class="callout">
+              <strong>Need a class spot?</strong>
+              <span>Click any event below to register with your Google account or sign up manually for the prototype.</span>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="join">
+            <div class="subtab-shell">
+              <div class="subtab-bar" role="tablist" aria-label="Join options">
+                <button class="subtab-button is-active" type="button" data-subtab="students">Students</button>
+                <button class="subtab-button" type="button" data-subtab="families">Families</button>
+                <button class="subtab-button" type="button" data-subtab="supporters">Supporters</button>
+              </div>
+
+              <div class="subtab-panel is-active" data-subpanel="students">
+                <h3>For students</h3>
+                <p>
+                  Come to any session that interests you. You can register ahead of time, or just drop in if you are
+                  already signed in with Google and want a faster check-in.
+                </p>
+                <div class="button-row">
+                  <button class="primary-button" type="button" data-action="register" data-event-id="event-1">Register for a class</button>
+                  <button class="ghost-button" type="button" data-action="open-volunteer-modal">Volunteer with us</button>
+                </div>
+              </div>
+
+              <div class="subtab-panel" data-subpanel="families">
+                <h3>For families</h3>
+                <p>
+                  Sessions are free, friendly, and designed for middle school learners. We keep the tone relaxed,
+                  hands-on, and age-appropriate so students can build confidence while trying something new.
+                </p>
+                <ul class="checklist">
+                  <li>No cost to attend</li>
+                  <li>No special supplies needed</li>
+                  <li>Supportive student volunteers and clear instructions</li>
+                </ul>
+              </div>
+
+              <div class="subtab-panel" data-subpanel="supporters">
+                <h3>For supporters</h3>
+                <p>
+                  Local partners can help by sharing the flyer, offering the room, or lending simple supplies like
+                  paper, tape, batteries, and markers.
+                </p>
+                <div class="summary-grid">
+                  <div><strong>Room</strong><span>15-30 people</span></div>
+                  <div><strong>Time</strong><span>2 hours per week</span></div>
+                  <div><strong>Support</strong><span>Flyer posting and outlets</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="volunteer">
+            <div class="panel-grid">
+              <article class="panel-card">
+                <p class="card-label">Volunteer roles</p>
+                <h3>Help teach, set up, organize supplies, or support check-in.</h3>
+                <p>
+                  Volunteers can assist with one session or the full summer. If you are a student leader, this makes
+                  it easy to help without needing a full application process.
+                </p>
+                <div class="button-row">
+                  <button class="primary-button" type="button" data-action="open-volunteer-modal">Volunteer signup</button>
+                </div>
+              </article>
+              <article class="panel-card panel-card--accent">
+                <p class="card-label">Safety notes</p>
+                <ul class="checklist">
+                  <li>Age-appropriate activities only</li>
+                  <li>Google sign-in for attendee verification</li>
+                  <li>Generic error messages and sanitized input in the app</li>
+                  <li>Production deployment should add HTTPS, HSTS, CSP, and secure cookies</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="library">
+            <div class="panel-grid">
+              <article class="panel-card">
+                <p class="card-label">Request summary</p>
+                <h3>We are asking for a room, electricity, and a chance to share the club with the community.</h3>
+                <p id="requestText"></p>
+              </article>
+              <article class="panel-card panel-card--accent">
+                <p class="card-label">What we bring</p>
+                <p id="bringText"></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="events">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Events and sign-up</p>
+            <h2>Weekly sessions with easy registration.</h2>
+          </div>
+          <div class="section-note">
+            <strong id="eventCountTitle">4 featured sessions</strong>
+            <span id="eventCountCopy">Add or edit events from the admin panel after Google sign-in.</span>
+          </div>
+        </div>
+        <div class="card-grid card-grid--events" id="eventGrid"></div>
+      </section>
+
+      <section class="section shell" id="gallery">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Temporary photos</p>
+            <h2>Generated placeholders you can swap later.</h2>
+          </div>
+          <p class="section-copy">These are temporary visuals for now, so the site feels alive before you add your own club photos.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <section class="section shell" id="admin">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Admin tools</p>
+            <h2>Edit text, photos, events, and sign-ups without touching code.</h2>
+          </div>
+          <div class="section-note">
+            <strong id="adminStatusTitle">Locked</strong>
+            <span id="adminStatusCopy">Sign in with the approved Google account to unlock content editing.</span>
+          </div>
+        </div>
+        <div class="admin-panel glass-card" id="adminPanel"></div>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <div>
+        <strong data-club-name>Cochran Library STEM Club</strong>
+        <p>Hosted at Cochran Public Library, 174 Burke St, Stockbridge, GA 30281.</p>
+      </div>
+      <p class="footer__copy">Built for free STEM access, student leadership, and a clean Google-sign-in flow.</p>
+    </footer>
+
+    <div class="modal hidden" id="modal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog glass-card" id="modalDialog" role="dialog" aria-modal="true"></div>
+    </div>
+  </body>
+</html>
